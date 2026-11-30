@@ -6,7 +6,7 @@ Read this file whenever a selected page contains a table, matrix, chart, diagram
 
 A star, arrow, check, circle, bracket, side-bar, or handwritten symbol that clearly points to a visual selects the whole object. Strip the reader's mark and include every required attachment; individual labels do not need separate marks.
 
-An explicit request for **all visuals** selects every visual on every supplied photo, including unmarked ones and multiple objects on one page. If the user says that every uploaded photo contains a visual to extract, preserve that rule for the current book session until they change it. This expanded scope applies only to visuals; ordinary prose still follows physical-mark rules.
+An explicit request for **all visuals** selects every visual on every supplied photo, including unmarked ones and multiple objects on one page. If the user says that every uploaded photo contains a visual to extract, preserve that rule for the current book session until they change it. This expanded scope applies only to visuals; ordinary prose still follows SKILL.md selection rules, including handwritten-note associations.
 
 If a mark may point to either prose or a visual, use direction, proximity, and enclosure. Report unresolved ambiguity rather than deciding silently.
 

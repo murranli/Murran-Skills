@@ -31,6 +31,24 @@ Group new extractions by chapter, in page order. Keep marked prose as plain bloc
 > 另一条被标注原文。 ¹⁵
 ```
 
+### Handwritten notes and associated passages
+
+Keep reader notes separate from printed text, placing them next to their associated passage when identifiable. Use `备注关联原文：` for a passage selected through the note and `书中标注：` for directly marked prose; include overlapping passages only once. An association may come from a manual link or from a note written beside relevant prose and understood in context. A note without an identifiable passage remains an independent `手写备注：` block.
+
+```markdown
+备注关联原文：
+
+> 与旁注相关联的书中段落。 ³⁸
+
+手写备注：
+
+> 读者写下的备注原话。 ³⁸
+
+书中标注：
+
+> 下一条被圈画的原文。 ⁵⁸
+```
+
 ## 3. Visual-object blocks
 
 Use a level-four heading. Default to a single Markdown file with no image link. Self-contained Markdown may contain inline HTML tables when verified merged cells require them; it must not depend on sibling assets. Keep blank lines around every table, and keep Markdown header/separator/data rows contiguous.
@@ -125,7 +143,7 @@ Generate only when the user requests a complete, staged, or consolidated note:
 # 《书名》读书笔记
 
 > 作者：…｜原书名：…
-> 说明：本笔记提取书中人工标注的原文与被选可视化对象，按原书目录归类，不做总结或改写。图表以结构化文字及必要的 SVG 围栏保留；建议在启用 SVG Editor 插件的 Obsidian 中阅读。每条信息或图表标题末尾的上标数字为页码。
+> 说明：本笔记提取书中人工标注的原文、手写备注及其关联段落与被选可视化对象，按原书目录归类，不做总结或改写。图表以结构化文字及必要的 SVG 围栏保留；建议在启用 SVG Editor 插件的 Obsidian 中阅读。每条信息或图表标题末尾的上标数字为页码。
 >
 > 提取进度：……（已提取至第 N 页）
 

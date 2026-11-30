@@ -6,7 +6,7 @@ This file expands the five steps in SKILL.md. Read it when handling your first b
 
 1. Parse the table of contents
 2. Identify page numbers and locate chapter
-3. Extract marked text and visual objects
+3. Extract marked text, handwritten notes, and visual objects
 4. Handle cross-page fragments and splicing
 5. Produce output
 
@@ -51,7 +51,7 @@ For every body-page batch:
 6. **Conflict check:** if an extraction's page number falls outside the range of the chapter you're about to file it under, re-read the page number; if it still conflicts, file by the page number (ranges are authoritative) and flag it in the recognition notes. Do not force a page into a chapter whose range doesn't contain it.
 7. If a page number is unreadable: try inferring from running heads, chapter titles, and context; if still unknown, file under "待确认章节".
 
-## Step 3 — Extract marked text and visual objects
+## Step 3 — Extract marked text, handwritten notes, and visual objects
 
 Mark types include but are not limited to:
 1. text wrapped by a hand-drawn bracket: `【】`, `[]`, `〔〕`, `()`, `（）`;
@@ -62,21 +62,23 @@ Mark types include but are not limited to:
 6. a visual object selected by a nearby/touching star, arrow, check mark, circle, bracket, side-bar, or other object-level symbol;
 7. every visual object on supplied photos when an explicit or session-persistent all-visuals scope is active.
 
+Readable handwritten notes are included by default unless the user excludes them. They are content, not selection marks. Follow SKILL.md Step 3 to identify associated paragraphs through explicit links or through note placement and textual context; these paragraphs may be unmarked. Keep printed text and handwritten notes separate.
+
 **Annotation bracket vs. printed parenthesis (critical — most common manual fix):**
 - A reader's *hand-drawn bracket* around a passage is a MARK. Output the enclosed text WITHOUT the bracket symbols — the bracket never appears in your output.
 - A *printed parenthesis* that is part of the typeset text (a short inline gloss / transliteration / citation / aside, e.g. `（Iwan）`, `（heuristics）`, `（约50万人）`) is CONTENT. Keep it exactly.
 - Telling them apart: hand-drawn marks are large, irregular, wrap a whole clause/sentence/paragraph, often touch line edges; printed parentheses are small, regular, typeset, sit inside a sentence around a brief gloss. When a bracket clearly wraps a whole marked passage, strip it.
 
 Extraction rules (verbatim, plain text):
-1. Keep the original text — no summarizing, rewriting, or polishing — and add NO bold/italics/emphasis of your own. Output is plain text; the only added marks are the page-number superscript and the uncertainty notations.
+1. Keep the original text — no summarizing, rewriting, or polishing — and add NO bold/italics/emphasis of your own. Output is plain text; source labels may distinguish printed text from handwritten notes; the other added marks are the page-number superscript and the uncertainty notations.
 2. Preserve original punctuation, proper nouns, numerals, and English capitalization during OCR.
 3. A mark covering a full sentence → extract the full sentence.
 4. A mark spanning multiple lines but semantically continuous → merge into one quotation.
 5. A side-bar covering one or more paragraphs → extract the full corresponding paragraph(s).
 6. **Partial mark → snap to sentence boundary.** Prefer extracting the full sentence the marked span belongs to rather than a dangling fragment. Do not emit half-sentences or `……（碎片）` shards stitched with ellipses. If the marked span is genuinely a clean sub-clause, extract that sub-clause as a readable unit (minimal punctuation may be added); never leave a piece broken mid-phrase.
-7. Don't extract unmarked ordinary body text.
+7. Apart from handwritten-note associations and selected-visual context, don't extract unmarked ordinary body text.
 8. Don't mistake running heads, footers, footnote numbers, or page numbers for marks.
-9. After applying any explicit all-visuals request, a page with no selected text or visual → return only: `该页未发现标注内容。` (or source-language equivalent).
+9. After applying any explicit all-visuals request, a page with no selected text, visual, or handwritten note → return only: `该页未发现标注内容。` (or source-language equivalent).
 
 ### Visual objects
 
@@ -88,7 +90,7 @@ Build one visual semantic unit from:
 - figure/table number, title/caption, legend, axes, units, source, visual-specific footnotes, and printed callouts;
 - only the minimum nearby sentence(s) that directly introduce or decode the visual, placed under `Associated explanation:`.
 
-Do not include ordinary nearby prose merely because it is close. A run of paragraphs that defines the visual's terms or continues the author's argument is ordinary exposition, even though it is topically related; include it only when independently marked. When independently marked prose follows the visual block, place `Other independently marked text:` before it so it cannot be mistaken for associated explanation. Read `visual-extraction.md` for representation routing, text-first degradation, fidelity rules, and the three quality gates. Read `svg-reconstruction.md` before producing fenced SVG.
+Do not include ordinary nearby prose merely because it is close. A run of paragraphs that defines the visual's terms or continues the author's argument is ordinary exposition, even though it is topically related; include it only when independently selected, including through a handwritten note as described above. When independently marked prose follows the visual block, place `Other independently marked text:` before it so it cannot be mistaken for associated explanation. Read `visual-extraction.md` for representation routing, text-first degradation, fidelity rules, and the three quality gates. Read `svg-reconstruction.md` before producing fenced SVG.
 
 ## Step 4 — Cross-page fragments and splicing
 
